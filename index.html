@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f7a4d">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mehal Meda Campus Cafe Management System</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#eef2ee;--surf:#fff;--ink:#1d2b24;--mut:#5d6b63;--line:#d5ddd6;--ok:#1f7a4d;--okbg:#dff3e7;--bad:#b3261e;--badbg:#fbe3e1;--warn:#8a5a00;--warnbg:#fdf0cf;--acc:#1f7a4d;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a16;--surf:#1b2620;--ink:#e6efe9;--mut:#9baba1;--line:#2d3b33;--ok:#5fd394;--okbg:#17382a;--bad:#ff8a80;--badbg:#42201d;--warn:#f2c14e;--warnbg:#3b3014;--acc:#5fd394;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121a16;--surf:#1b2620;--ink:#e6efe9;--mut:#9baba1;--line:#2d3b33;--ok:#5fd394;--okbg:#17382a;--bad:#ff8a80;--badbg:#42201d;--warn:#f2c14e;--warnbg:#3b3014;--acc:#5fd394;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans Ethiopic",system-ui,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+h1{font-size:1.35rem;margin:0;font-weight:800}
+#clock{color:var(--mut);font-size:.95rem}
+nav{display:flex;gap:4px;border-bottom:2px solid var(--line);margin-bottom:20px}
+nav button{background:none;border:0;padding:10px 16px;font:inherit;font-weight:600;color:var(--mut);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px}
+nav button[aria-selected=true]{color:var(--acc);border-color:var(--acc)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.panel{display:none}.panel.on{display:block}
+.sess{display:inline-block;padding:4px 12px;border-radius:99px;background:var(--warnbg);color:var(--warn);font-weight:600;font-size:.9rem}
+.scan{display:flex;gap:8px;margin:14px 0}
+input,select{font:inherit;padding:12px 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--surf);color:var(--ink);min-width:0}
+.scan input{flex:1;font-size:1.2rem}
+.btn{font:inherit;font-weight:600;padding:12px 20px;border:0;border-radius:8px;background:var(--acc);color:#fff;cursor:pointer}
+:root[data-theme="dark"] .btn{color:#0b1a12}
+.btn.sm{padding:6px 12px;font-size:.85rem;background:var(--surf);color:var(--ink);border:1.5px solid var(--line)}
+#result{border-radius:14px;padding:28px 20px;text-align:center;min-height:170px;display:flex;flex-direction:column;justify-content:center;border:2px dashed var(--line);color:var(--mut)}
+#result.ok{background:var(--okbg);color:var(--ok);border:2px solid var(--ok)}
+#result.bad{background:var(--badbg);color:var(--bad);border:2px solid var(--bad)}
+#result b{font-size:2rem;line-height:1.2}
+#result small{font-size:1rem;color:var(--ink)}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:20px}
+h2{font-size:1.05rem;margin:0 0 10px}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+.tw{overflow-x:auto}
+.tag{padding:2px 10px;border-radius:99px;font-size:.8rem;font-weight:600}
+.tag.ok{background:var(--okbg);color:var(--ok)}.tag.bad{background:var(--badbg);color:var(--bad)}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.stat{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:14px}
+.stat strong{display:block;font-size:2rem;line-height:1.1}
+.stat span{color:var(--mut);font-size:.9rem}
+.empty{color:var(--mut);padding:8px 0}
+.note{color:var(--mut);font-size:.85rem;margin-top:16px}
+[hidden]{display:none!important}
+input,textarea,select,#echo{font-family:Arial,Roboto,Helvetica,sans-serif,"Noto Sans Ethiopic"!important}
+.scan{flex-wrap:wrap}
+.scan #sid{flex:1 1 100%;width:100%;min-width:100%;font-size:2rem!important;font-weight:800;height:68px;background:#fff!important;color:#000!important;-webkit-text-fill-color:#000!important;border:3px solid var(--acc);color-scheme:light;letter-spacing:1px}
+.scan .btn{flex:1 1 30%}
+#echo{font-size:2.2rem!important;font-weight:800;padding:10px;border:2px dashed var(--line);border-radius:10px;text-align:center;margin-bottom:10px}
+#echo:empty{display:none}
+#sid::placeholder{font-size:1rem;font-weight:400;letter-spacing:0;text-transform:none;color:#555}
+#sid,#echo{text-transform:uppercase}
+#echo{font-family:ui-monospace,Menlo,Consolas,monospace!important}
+#sid{color:var(--ink);-webkit-text-fill-color:var(--ink);background:var(--surf);caret-color:var(--acc);opacity:1}
+textarea{font:inherit;padding:10px;border:1.5px solid var(--line);border-radius:8px;background:var(--surf);color:var(--ink)}
+.ph{display:block;width:96px;height:96px;border-radius:50%;object-fit:cover;margin:0 auto 10px}
+.mini{width:32px;height:32px;border-radius:50%;object-fit:cover;vertical-align:middle}
+#camBox{margin-bottom:12px}#vid{width:100%;max-width:360px;border-radius:12px;background:#000}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--surf);color:var(--ink);text-align:center;padding:20px}
+#qrbox{display:inline-block;background:#fff;padding:12px;border-radius:8px}
+@media print{.wrap>*:not(#qrd){display:none!important}dialog .btn{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div style="display:flex;align-items:center;gap:10px"><img id="logo" alt="DBU MMC" width="44" height="44" style="border-radius:10px;object-fit:contain"><h1>Mehal Meda Campus Cafe Management System</h1></div><div id="clock"></div><span id="net" style="font-size:.85rem;font-weight:600"></span><select id="lang" aria-label="Language" style="padding:6px 10px;font-size:.9rem"><option value="am">አማርኛ</option><option value="en">English</option></select><button class="btn sm" id="vbtn" type="button" aria-label="Voice">🔊</button><select id="vsel" aria-label="Voice when allowed" style="padding:6px 10px;font-size:.9rem"><option value="en">✓ English</option><option value="am">✓ አማርኛ</option><option value="both">✓ English + አማርኛ</option></select><select id="vsel2" aria-label="Voice when denied" style="padding:6px 10px;font-size:.9rem"><option value="en">✕ English</option><option value="am">✕ አማርኛ</option><option value="both">✕ English + አማርኛ</option></select></header>
+<nav role="tablist">
+<button role="tab" aria-selected="true" data-t="scan">ምዝገባ</button>
+<button role="tab" aria-selected="false" data-t="stu">ተማሪዎች</button>
+<button role="tab" aria-selected="false" data-t="rep">ሪፖርት</button>
+</nav>
+
+<section id="scan" class="panel on">
+<span class="sess" id="sess"></span>
+<form class="scan" id="sf" onsubmit="return false">
+<input id="sid" lang="en" type="text" inputmode="text" enterkeyhint="done" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="የተማሪ መታወቂያ ቁጥር ያስገቡ ወይም ይስካኑ" autocomplete="off" autofocus aria-label="የተማሪ መታወቂያ ቁጥር">
+<button class="btn" id="go" type="button">አረጋግጥ</button>
+<button class="btn sm" id="cam" type="button">📷 QR ስካን</button>
+<label class="btn sm" style="text-align:center;cursor:pointer">📸 በፎቶ ስካን<input id="phq" type="file" accept="image/*" capture="environment" hidden></label>
+</form>
+<div id="echo" aria-live="polite" style="font-size:1.4rem;font-weight:800;min-height:1.7em;letter-spacing:.5px;word-break:break-all"></div>
+<div id="camBox" hidden><video id="vid" playsinline muted></video></div>
+<div id="result" aria-live="polite">መታወቂያ ቁጥር ያስገቡ</div>
+<div class="card"><h2>የዛሬ የቅርብ ጊዜ ምዝገባዎች</h2><div class="tw"><table id="recent"></table></div></div>
+</section>
+
+<section id="stu" class="panel">
+<div class="card" style="margin-top:0"><h2>አዲስ ተማሪ ይመዝግቡ</h2>
+<div class="form">
+<input id="nid" placeholder="መታወቂያ ቁጥር" aria-label="መታወቂያ ቁጥር">
+<input id="nname" placeholder="ሙሉ ስም" aria-label="ሙሉ ስም">
+<input id="ndept" placeholder="ዲፓርትመንት" aria-label="ዲፓርትመንት">
+<input id="nph" type="file" accept="image/*" aria-label="የተማሪ ፎቶ">
+<button class="btn" id="add" type="button">ተማሪ ጨምር</button>
+</div><div id="msg" class="note"></div></div>
+<div class="card"><h2>የተማሪዎች ዝርዝር</h2>
+<input id="q" placeholder="በስም ወይም በቁጥር ፈልግ" style="width:100%;margin-bottom:10px" aria-label="ፈልግ">
+<div class="tw"><table id="stlist"></table></div></div>
+<div class="card"><h2>ብዙ ተማሪዎችን በአንድ ጊዜ ጨምር</h2><textarea id="bulk" rows="5" style="width:100%" placeholder="በየመስመሩ፦ መታወቂያ, ስም, ዲፓርትመንት&#10;UGR/1004/15, ሰላም ታደሰ, Nursing&#10;(ከExcel መገልበጥም ይቻላል)"></textarea><button class="btn" id="bimp" type="button" style="margin-top:8px">አስገባ</button> <span id="bmsg" class="note"></span></div>
+</section>
+
+<section id="rep" class="panel">
+<div class="stats" id="stats"></div>
+<div class="card"><h2>ለመድገም የተሞከሩ (ዛሬ)</h2><div class="tw"><table id="dups"></table></div></div>
+<div class="card"><h2>ባለፉት ቀናት</h2><div class="tw"><table id="hist"></table></div></div>
+<div class="card"><h2>የምግብ ሰዓቶች (የኢትዮጵያ ሰዓት)</h2><div id="mset"></div><button class="btn" id="msave" type="button">አስቀምጥ</button> <span id="mmsg" class="note"></span></div>
+<div class="card"><h2>ደህንነትና ዳታ</h2><div class="form"><input id="npin" type="password" inputmode="numeric" placeholder="አዲስ PIN (ነባሪ 1234)" aria-label="አዲስ PIN"><button class="btn sm" id="spin" type="button">PIN ቀይር</button></div><div class="form" style="margin-top:8px"><button class="btn sm" id="xcsv" type="button">⬇ ምዝገባዎች (CSV)</button><button class="btn sm" id="xbak" type="button">⬇ Backup</button><label class="btn sm" style="text-align:center">⬆ Restore<input id="rbak" type="file" accept=".json,application/json" hidden></label></div><div class="form" style="margin-top:8px"><label class="btn sm" style="text-align:center;cursor:pointer">🖼 Logo<input id="lgf" type="file" accept="image/*" hidden></label><button class="btn sm" id="lgr" type="button">↺ Logo</button></div>
+<div id="mmsg2" class="note"></div></div>
+<div class="card"><h2>🔊 የድምጽ ቅዳዎች</h2><p class="note" style="margin-top:0">የስልኩ ድምጽ ከሌለው ቅዳው ይጠቀቃል። ለእያንዳንዱ ቁርብ 🎙 ይጫኑ፣ የስልኩ መቅዳት ይከፍታል፣ ቃሉን ቃዱ እና አስቀምጥ።</p><div id="vrec"></div><div id="vinfo" class="note"></div><div id="vmsg" class="note"></div></div>
+<button class="btn sm" id="reset" type="button" style="margin-top:16px">ሁሉንም ዳታ አጥፋ</button>
+</section>
+<dialog id="pind"><h2>🔒 የአስተዳዳሪ PIN</h2><input id="pin" type="password" inputmode="numeric" autocomplete="off" aria-label="PIN"><p id="pinm" class="note"></p><button class="btn" id="pok" type="button">ግባ</button> <button class="btn sm" id="pno" type="button">ሰርዝ</button></dialog>
+<dialog id="qrd"><h2 id="qrn"></h2><div id="qrbox"></div><p id="qri" class="note"></p><button class="btn" onclick="window.print()">አትም</button> <button class="btn sm" onclick="$('qrd').close()">ዝጋ</button></dialog>
+<p class="note">ማስታወሻ፦ ዳታው በዚህ መሣሪያ ብራውዘር ውስጥ ነው የሚቀመጠው። ለብዙ መሣሪያዎች የጋራ ዳታቤዝ (backend) ያስፈልጋል።</p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+let cfg=[["Breakfast","1:00","2:30"],["Lunch","5:30","7:30"],["Dinner","10:30","12:45"]];try{const c=JSON.parse(localStorage.getItem("cafeM"));if(Array.isArray(c)&&c.length===3)cfg=c}catch(e){}
+const e2w=s=>{const p=s.split(":");let h=+p[0];h=h===12?18:h+6;return h+(+p[1])/60};
+let S=[];const buildS=()=>{S=cfg.map(m=>({n:m[0],t:m[1]+"–"+m[2],a:e2w(m[1]),b:e2w(m[2])}))};buildS();
+let st={students:[],logs:[]};
+try{const r=localStorage.getItem("cafe1");if(r)st=JSON.parse(r)}catch(e){}
+if(!st.students.length){st.students=[
+{id:"UGR/1001/15",name:"አበበ በቀለ",dept:"Computer Science",ok:true},
+{id:"UGR/1002/15",name:"ሰላም ተስፋዬ",dept:"Nursing",ok:true},
+{id:"UGR/1003/15",name:"ዮናስ ገብሬ",dept:"Engineering",ok:false}]}
+const save=()=>{try{localStorage.setItem("cafe1",JSON.stringify(st))}catch(e){}};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const addis=()=>{const o={};new Intl.DateTimeFormat("en-GB",{timeZone:"Africa/Addis_Ababa",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date()).forEach(x=>o[x.type]=x.value);return{y:o.year,mo:o.month,d:o.day,h:(+o.hour)%24,mi:+o.minute}};
+const today=()=>{const a=addis();return a.y+"-"+a.mo+"-"+a.d};
+const ethT=()=>{const a=addis();return(((a.h+18)%12)||12)+":"+String(a.mi).padStart(2,"0")};const nowT=()=>ethT();
+function cur(){const a=addis(),h=a.h+a.mi/60;return S.find(s=>h>=s.a&&h<s.b)}
+function tick(){const c=cur();$("clock").textContent=new Date().toLocaleDateString("en-GB",{dateStyle:"medium",timeZone:"Africa/Addis_Ababa"})+" · የኢትዮጵያ ሰዓት "+ethT();$("sess").textContent=c?"አሁን፦ "+c.n+" ("+c.t+")":"አሁን ከምግብ ሰዓት ውጭ ነው"}
+tick();setInterval(tick,30000);
+
+let curP="";
+function show(cls,title,sub){const r=$("result");r.className=cls;beep(cls==="ok"?"ok":(title.indexOf("ሁለተኛ")>-1?"dup":title.indexOf("አልተመዘገበም")>-1&&title.indexOf("QR")<0?"nr":title.indexOf("ታግዷል")>-1?"bl":title.indexOf("ከምግብ")>-1?"out":"no"));r.innerHTML=(curP?'<img class="ph" src="'+curP+'" alt="">':"")+"<b>"+esc(title)+"</b><small>"+sub+"</small><small>🕒 "+ethT()+"</small>";clearTimeout(show.t);show.t=setTimeout(()=>{if(stream){const x=$("result");x.className="";x.innerHTML="ቀጣዩን QR ያሳዩ…"}},5000)}
+function check(){
+ const id=$("sid").value.trim();if(!id)return;stopSiren();
+ const s=st.students.find(x=>x.id.toLowerCase()===id.toLowerCase());
+ $("sid").value="";$("echo").textContent="";$("sid").focus();curP=s&&s.photo||"";
+ if(!s)return show("bad","አልተመዘገበም","ይህ መታወቂያ ቁጥር በሲስተሙ ውስጥ የለም።");
+ const c=cur();
+ if(!s.ok)return show("bad","ታግዷል","<br>"+esc(s.name)+" — ወደ አስተዳዳሪ ይመራ።");
+ if(!c)return show("bad","ከምግብ ሰዓት ውጭ",S.map(x=>x.n+" "+x.t).join("፣ ")+" (የኢትዮጵያ ሰዓት)። አሁን፦ "+ethT());
+ const d=today();
+ const prev=st.logs.find(l=>l.t==="ok"&&l.id===s.id&&l.s===c.n&&l.d===d);
+ if(prev&&prev.ts&&Date.now()-prev.ts<60000)return show("bad","ሁለተኛ ጊዜ ነው","<br>"+esc(s.name)+" — "+c.n+"<br>ገና አሁን ተመዝግቧል — እንደ ድግግሞሽ አልተቆጠረም።");
+ if(prev){st.logs.push({t:"dup",id:s.id,s:c.n,d,h:nowT(),ts:Date.now()});save();render();
+  return show("bad","ሁለተኛ ጊዜ ነው","<br>"+esc(s.name)+" — "+c.n+" · ተመዝግቧል፦ "+prev.h)}
+ st.logs.push({t:"ok",id:s.id,s:c.n,d,h:nowT(),ts:Date.now()});save();render();
+ show("ok","✓ ይግቡ","<br>"+esc(s.name)+" — "+esc(s.dept)+" · "+c.n+" ("+c.t+")");
+}
+$("go").onclick=check;
+$("sid").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();check()}});
+
+function nm(id){const s=st.students.find(x=>x.id===id);return s?s.name:id}
+function rows(a,empty){return a.length?a.join(""):'<tr><td class="empty">'+empty+'</td></tr>'}
+function render(){
+ const d=today(),L=st.logs.filter(l=>l.d===d);
+ $("recent").innerHTML="<tr><th>ሰዓት</th><th>ተማሪ</th><th>ምግብ</th></tr>"+rows(L.filter(l=>l.t==="ok").slice(-8).reverse().map(l=>"<tr><td>"+l.h+"</td><td>"+esc(nm(l.id))+"</td><td>"+l.s+"</td></tr>"),"እስካሁን ምንም ምዝገባ የለም");
+ const q=$("q").value.trim().toLowerCase();
+ $("stlist").innerHTML="<tr><th>ቁጥር</th><th>ስም</th><th>ዲፓርትመንት</th><th>ሁኔታ</th><th></th></tr>"+rows(st.students.filter(s=>(s.id+s.name).toLowerCase().includes(q)).map(s=>{const i=st.students.indexOf(s);return "<tr><td>"+esc(s.id)+"</td><td>"+(s.photo?'<img class="mini" src="'+s.photo+'" alt=""> ':"")+esc(s.name)+"</td><td>"+esc(s.dept)+'</td><td><span class="tag '+(s.ok?"ok":"bad")+'">'+(s.ok?"ንቁ":"ታግዷል")+'</span></td><td><button class="btn sm" data-tg="'+i+'">'+(s.ok?"አግድ":"ክፈት")+'</button> <button class="btn sm" data-qr="'+i+'">QR</button> <button class="btn sm" data-dl="'+i+'">ሰርዝ</button></td></tr>'}),"ተማሪ አልተገኘም");
+ const ok=L.filter(l=>l.t==="ok"),dp=L.filter(l=>l.t==="dup");
+ $("stats").innerHTML=S.map(s=>'<div class="stat"><strong>'+ok.filter(l=>l.s===s.n).length+"</strong><span>"+s.n+" "+s.t+" (ዛሬ)</span></div>").join("")+'<div class="stat"><strong>'+dp.length+"</strong><span>የተከለከሉ ድግግሞሾች</span></div>";
+ $("dups").innerHTML="<tr><th>ሰዓት</th><th>ተማሪ</th><th>ምግብ</th></tr>"+rows(dp.slice().reverse().map(l=>"<tr><td>"+l.h+"</td><td>"+esc(nm(l.id))+"</td><td>"+l.s+"</td></tr>"),"ዛሬ ድግግሞሽ አልተሞከረም");
+ const days={};st.logs.filter(l=>l.t==="ok").forEach(l=>days[l.d]=(days[l.d]||0)+1);
+ $("hist").innerHTML="<tr><th>ቀን</th><th>ጠቅላላ ምግብ</th></tr>"+rows(Object.keys(days).sort().reverse().slice(0,14).map(k=>"<tr><td>"+k+"</td><td>"+days[k]+"</td></tr>"),"ዳታ የለም");
+}
+$("q").oninput=render;
+$("stlist").onclick=e=>{const t=e.target.dataset;
+ if(t.tg!==undefined){st.students[t.tg].ok=!st.students[t.tg].ok;save();render()}
+ if(t.qr!==undefined)showQR(+t.qr);
+ if(t.dl!==undefined&&confirm("ይህ ተማሪ ይሰረዝ?")){st.students.splice(t.dl,1);save();render()}};
+$("add").onclick=async()=>{const id=$("nid").value.trim(),name=$("nname").value.trim(),dept=$("ndept").value.trim();
+ if(!id||!name)return $("msg").textContent="መታወቂያ ቁጥር እና ስም ያስፈልጋሉ።";
+ if(st.students.some(s=>s.id.toLowerCase()===id.toLowerCase()))return $("msg").textContent="ይህ መታወቂያ ቁጥር ቀድሞ ተመዝግቧል።";
+ st.students.push({id,name,dept:dept||"-",ok:true,photo:await readPhoto($("nph").files[0])});save();
+ ["nid","nname","ndept","nph"].forEach(i=>$(i).value="");$("msg").textContent=name+" ተመዝግቧል።";render()};
+$("reset").onclick=()=>{if(confirm("ሁሉም ዳታ ይጥፋ?")){st={students:[],logs:[]};try{localStorage.removeItem("cafe1")}catch(e){}location.reload()}};
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll("nav button").forEach(x=>x.setAttribute("aria-selected",x===b));
+ document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on",p.id===b.dataset.t));
+ if(b.dataset.t==="scan"){$("sid").focus();if(!stream)camOn()}});
+function readPhoto(f){return new Promise(res=>{if(!f)return res("");const fr=new FileReader();fr.onerror=()=>res("");fr.onload=()=>{const im=new Image();im.onerror=()=>res("");im.onload=()=>{const c=document.createElement("canvas");c.width=c.height=120;const m=Math.min(im.width,im.height);c.getContext("2d").drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,120,120);res(c.toDataURL("image/jpeg",.7))};im.src=fr.result};fr.readAsDataURL(f)})}
+function showQR(i){const s=st.students[i];$("qrn").textContent=s.name;$("qri").textContent=s.id;const b=$("qrbox");b.innerHTML="";try{new QRCode(b,{text:s.id,width:200,height:200})}catch(e){b.textContent=s.id}$("qrd").showModal()}
+let stream=null,raf=0,last="",lastT=0;
+async function camOn0(){if(stream)return;try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}})}catch(e){return show("bad","ካሜራ አልተከፈተም","ፈቃድ ይፍቀዱ ወይም መታወቂያ ቁጥር በእጅ ያስገቡ።")}
+ const v=$("vid");v.srcObject=stream;await v.play();$("camBox").hidden=false;$("cam").textContent="ካሜራ ዝጋ";loop()}
+function camOff(){cancelAnimationFrame(raf);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$("camBox").hidden=true;$("cam").textContent="📷 QR ስካን"}
+function loop(){const v=$("vid");if(!stream)return;if(v.readyState>=2&&typeof jsQR==="function"){const w=480,h=Math.round(w*v.videoHeight/v.videoWidth)||360,c=loop.c||(loop.c=document.createElement("canvas"));c.width=w;c.height=h;const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(v,0,0,w,h);const q=jsQR(x.getImageData(0,0,w,h).data,w,h);if(q&&q.data&&(q.data!==last||Date.now()-lastT>12000)){last=q.data;lastT=Date.now();$("sid").value=q.data;check()}}raf=requestAnimationFrame(loop)}
+var camBusy=false,userOff=false;
+async function camOn(){if(stream||camBusy)return;camBusy=true;try{await camOn0()}finally{camBusy=false}}
+$("cam").onclick=()=>{if(stream){userOff=true;camOff()}else{userOff=false;camOn()}};
+camOn();
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.t!=="scan")camOff()}));
+function drawM(){$("mset").innerHTML=cfg.map((m,i)=>'<div class="form" style="margin-bottom:8px"><b style="align-self:center">'+m[0]+'</b><input data-m="'+i+'0" value="'+m[1]+'" aria-label="start"><input data-m="'+i+'1" value="'+m[2]+'" aria-label="end"></div>').join("")}
+$("msave").onclick=()=>{const ok=/^(1[0-2]|[1-9]):[0-5]\d$/,n=cfg.map((m,i)=>[m[0],$("mset").querySelector('[data-m="'+i+'0"]').value.trim(),$("mset").querySelector('[data-m="'+i+'1"]').value.trim()]);if(n.some(m=>!ok.test(m[1])||!ok.test(m[2])||e2w(m[1])>=e2w(m[2])))return $("mmsg").textContent="ሰዓቱ በ h:mm ቅርጽ መሆን አለበት (ለምሳሌ 5:30)፤ መጨረሻው ከመጀመሪያው በኋላ መሆን አለበት።";cfg=n;try{localStorage.setItem("cafeM",JSON.stringify(cfg))}catch(e){}buildS();tick();render();$("mmsg").textContent="ተቀምጥል ✓"};
+const VT={ok:{am:"እባክዎ ይግቡ",en:"Please get in",om:"Seeni",so:"Gal",ti:"እተው"},no:{am:"እባክዎ ይመለሱ",en:"Please go back",om:"Maaloo ba'i",so:"Fadlan ka bax",ti:"በጃኛም ውጻ"},dup:{en:"Already ate. Please go back",am:"ቀድሞ በልተዋል። እባክዎ ይመለሱ"},nr:{en:"Not registered. Please go back",am:"አልተመዘገቡም። እባክዎ ይመለሱ"},bl:{en:"Blocked. Please go back",am:"ታግደዋል። እባክዎ ይመለሱ"},out:{en:"Not meal time. Please go back",am:"የምግብ ሰዓት አይደለም። እባክዎ ይመለሱ"}};
+const VL={am:["am-ET","am"],en:["en-US","en"],om:["om"],so:["so-SO","so"],ti:["ti","am-ET","am"]};
+function pickVoice(cs){const vs=speechSynthesis.getVoices();for(const c of cs){const v=vs.find(x=>x.lang.toLowerCase().replace("_","-").startsWith(c.toLowerCase()));if(v)return v}return null}
+try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices()}catch(e){}
+function speak(c,LL){try{if(!LL&&localStorage.getItem("cafeV")==="0")return;const k=c==="ok"?"ok":(VT[c]?c:"no");const sel=LL||(localStorage.getItem(k==="ok"?"cafeVL":"cafeVL2")||"en");const list=sel==="both"?["en","am"]:[sel];speechSynthesis.cancel();say(list,k,sel==="both")}catch(e){}}
+function say(list,k,both){const L=list.shift();if(!L)return;const next=()=>say(list,k,both);try{const ak=L+"_"+(k==="ok"?"ok":"no");if(AUD[ak]){const a=new Audio(AUD[ak]);a.volume=1;a.onended=next;a.onerror=next;a.play().catch(next);return}let v=pickVoice(VL[L]),T=L;if(!v&&L==="am"){if(both)return next();T="en";v=pickVoice(VL.en)}else if(L==="en")v=pickVoice(VL.en);const u=new SpeechSynthesisUtterance(VT[k][T]);if(v){u.voice=v;u.lang=v.lang}else u.lang="en-US";u.volume=1;u.rate=.9;u.onend=next;u.onerror=next;speechSynthesis.speak(u)}catch(e){}}
+function stopSiren(){try{if(siren.o){siren.o.onended=null;siren.o.stop();siren.o=null}}catch(e){}const b=$("stopsir");if(b)b.hidden=true}
+function siren(sec){try{stopSiren();const A=window.AudioContext||window.webkitAudioContext,x=beep.x||(beep.x=new A()),o=x.createOscillator(),g=x.createGain(),t=x.currentTime;o.type="sawtooth";o.frequency.setValueAtTime(600,t);for(let i=0;i<Math.ceil(sec/.35);i++)o.frequency.linearRampToValueAtTime(i%2?600:950,t+(i+1)*.35);g.gain.value=.3;o.connect(g);g.connect(x.destination);o.onended=()=>{siren.o=null;const b=$("stopsir");if(b)b.hidden=true};o.start(t);o.stop(t+sec);siren.o=o;const b=$("stopsir");if(b)b.hidden=false}catch(e){}}
+function beep(c){try{if(navigator.vibrate)navigator.vibrate(c==="ok"?80:(c==="dup"||c==="out")?[200,80,200,80,200]:150)}catch(e){}if(c==="ok"){speak(c);return}if(c==="dup"||c==="out"){siren(60);speak(c)}}
+let unlocked=false,pendB=null;const getPin=()=>{try{return localStorage.getItem("cafeP")||"1234"}catch(e){return"1234"}};
+document.querySelector("nav").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.t==="scan"){unlocked=false;return}if(!unlocked){e.stopPropagation();e.preventDefault();pendB=b;$("pin").value="";$("pinm").textContent="";$("pind").showModal();$("pin").focus()}},true);
+$("pok").onclick=()=>{if($("pin").value===getPin()){unlocked=true;$("pind").close();if(pendB)pendB.click()}else $("pinm").textContent="PIN ልክ አይደለም"};
+$("pin").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("pok").click()}});
+$("pno").onclick=()=>$("pind").close();
+$("spin").onclick=()=>{const v=$("npin").value.trim();if(!/^\d{4,8}$/.test(v))return $("mmsg2").textContent="4–8 ቁጥሮች ያስገቡ።";try{localStorage.setItem("cafeP",v)}catch(e){}$("npin").value="";$("mmsg2").textContent="PIN ተቀይሯል ✓"};
+$("bimp").onclick=()=>{let n=0,k=0;$("bulk").value.split(/\r?\n/).forEach(l=>{const p=l.split(/[,\t]/).map(x=>x.trim());if(!p[0]||!p[1])return;if(st.students.some(s=>s.id.toLowerCase()===p[0].toLowerCase())){k++;return}st.students.push({id:p[0],name:p[1],dept:p[2]||"-",ok:true,photo:""});n++});save();render();$("bulk").value="";$("bmsg").textContent=n+" ተጨምረዋል፤ "+k+" ቀድሞ ነበሩ።"};
+const dl=(name,txt,type)=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove()};
+$("xcsv").onclick=()=>{const r=[["date","time_ethiopian","student_id","name","meal","result"]].concat(st.logs.map(l=>[l.d,l.h,l.id,nm(l.id),l.s,l.t==="ok"?"served":"duplicate"]));dl("cafe-log-"+today()+".csv","\ufeff"+r.map(x=>x.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n"),"text/csv")};
+$("xbak").onclick=()=>dl("cafe-backup-"+today()+".json",JSON.stringify(st),"application/json");
+$("rbak").onchange=e=>{const f=e.target.files[0];if(!f)return;const fr=new FileReader();fr.onload=()=>{try{const d=JSON.parse(fr.result);if(!Array.isArray(d.students)||!Array.isArray(d.logs))throw 0;st=d;save();location.reload()}catch(x){$("mmsg2").textContent="ፋይሉ ትክክል አይደለም።"}};fr.readAsText(f)};
+const LI={am:0,en:1,om:2,so:3,ti:4};let LANG="am";try{const l=localStorage.getItem("cafeL");if(l==="am"||l==="en")LANG=l}catch(e){}
+const W={},P={},w=(k,...v)=>{W[k]=v},p=(k,...v)=>{P[k]=v};
+w("ምዝገባ","Scan","Galmee","Diiwaangelin","ምዝገባ");w("ተማሪዎች","Students","Barattoota","Ardayda","ተመሃሮ");w("ሪፖርት","Report","Gabaasa","Warbixin","ሪፖርት");w("አረጋግጥ","Check","Mirkaneessi","Hubi","ኣረጋግጽ");w("ሰዓት","Time","Sa'a","Waqti","ሰዓት");w("ተማሪ","Student","Barataa","Arday","ተመሃራይ");w("ምግብ","Meal","Nyaata","Cunto","መግቢ");w("ስም","Name","Maqaa","Magac","ስም");w("ዲፓርትመንት","Department","Damee","Waaxda","ክፍሊ");w("ሁኔታ","Status","Haala","Xaalad","ኩነታት");w("ቁጥር","ID","Lakkoofsa","Lambar","ቁጽሪ");w("ንቁ","Active","Hojii irra","Firfircoon","ንጡፍ");w("ታግዷል","Blocked","Dhorkameera","La xannibay","ተኸሊሉ");w("አግድ","Block","Dhorki","Xannib","ኽልክል");w("ክፈት","Unblock","Banaa","Fur","ክፈት");w("ሰርዝ","Delete","Haqi","Tirtir","ደምስስ");w("አትም","Print","Maxxansi","Daabac","ኣሕትም");w("ዝጋ","Close","Cufi","Xir","ዕጸው");w("ቀን","Date","Guyyaa","Taariikh","መዓልቲ");w("ጠቅላላ ምግብ","Total meals","Nyaata waliigalaa","Wadarta cuntada","ጠቕላላ መግቢ");w("ሁሉንም ዳታ አጥፋ","Delete all data","Daataa hunda haqi","Tirtir dhammaan xogta","ኩሉ ዳታ ደምስስ");w("ተማሪ ጨምር","Add student","Barataa dabali","Ku dar arday","ተመሃራይ ወስኽ");
+p("የዛሬ የቅርብ ጊዜ ምዝገባዎች","Today's recent entries","Galmeewwan har'aa dhiyoo","Diiwaangelinnada dhawaan ee maanta","ናይ ሎሚ ቀረባ ምዝገባታት");p("የተማሪ መታወቂያ ቁጥር ያስገቡ ወይም ይስካኑ","Enter or scan student ID","Lakkoofsa eenyummaa barattootaa galchi ykn iskaan godhi","Geli ama sakaan lambarka aqoonsiga ardayga","ቁጽሪ መንነት ተመሃራይ ኣእትው ወይ ስካን ግበር");p("📷 QR ስካን","📷 Scan QR","📷 QR iskaan godhi","📷 Sakaan QR","📷 QR ስካን");p("ካሜራ ዝጋ","Close camera","Kaameraa cufi","Xir kamarada","ካሜራ ዕጸው");p("መታወቂያ ቁጥር ያስገቡ","Enter an ID number","Lakkoofsa eenyummaa galchi","Geli lambarka aqoonsiga","ቁጽሪ መንነት ኣእትው");p("ቀጣዩን QR ያሳዩ…","Show next QR…","QR itti aanu agarsiisi…","Tus QR-ka xiga…","ቀጻሊ QR ኣርእዩ…");p("እስካሁን ምንም ምዝገባ የለም","No entries yet","Hanga ammaatti galmeen hin jiru","Weli diiwaangelin ma jirto","ክሳብ ሕጂ ዝኾነ ምዝገባ የለን");p("አሁን ከምግብ ሰዓት ውጭ ነው","Outside meal time now","Amma yeroo nyaataa ala","Hadda waa wakhti cunto ka baxsan","ሕጂ ካብ መግቢ ሰዓት ወጻኢ እዩ");p("አሁን፦ ","Now: ","Amma: ","Hadda: ","ሕጂ፦ ");p("። አሁን፦ ",". Now: ",". Amma: ",". Hadda: ","። ሕጂ፦ ");p("✓ ይግቡ","✓ Get in","✓ Seeni","✓ Gal","✓ እተው");p("አልተመዘገበም","Not registered","Hin galmaa'ine","Lama diiwaangelin","ኣይተመዝገበን");p("ይህ መታወቂያ ቁጥር በሲስተሙ ውስጥ የለም።","This ID number is not in the system.","Lakkoofsi eenyummaa kun sirna keessa hin jiru.","Lambarkan aqoonsiga kuma jiro nidaamka.","እዚ ቁጽሪ መንነት ኣብ ሲስተም የለን።");p(" — ወደ አስተዳዳሪ ይመራ።"," — Refer to admin."," — Gara bulchaatti ergi."," — U gudbi maamulaha."," — ናብ ኣመሓዳሪ ምሩዎ።");p("ታግዷል","Blocked","Dhorkameera","La xannibay","ተኸሊሉ");p("ከምግብ ሰዓት ውጭ","Outside meal time","Yeroo nyaataa ala","Wakhtiga cuntada ka baxsan","ካብ መግቢ ሰዓት ወጻኢ");p("የኢትዮጵያ ሰዓት","Ethiopian time","Sa'a Itiyoophiyaa","Wakhtiga Itoobiya","ናይ ኢትዮጵያ ሰዓት");p("ሁለተኛ ጊዜ ነው","Second time","Si'a lammaffaa","Mar labaad","ካልኣይ ጊዜ እዩ");p("ተመዝግቧል፦ ","Registered at: ","Galmaa'e: ","La diiwaangeliyay: ","ተመዝጊቡ፦ ");p("ገና አሁን ተመዝግቧል — እንደ ድግግሞሽ አልተቆጠረም።","Just registered — not counted as a repeat.","Amma galmaa'e — deebii ta'ee hin lakkaa'amne.","Hadda ayaa la diiwaangeliyay — looma tirin mid soo noqnoqday.","ሕጂ ጥራይ ተመዝጊቡ — ከም ተደጋጋሚ ኣይተቖጸረን።");p("(ዛሬ)","(today)","(har'a)","(maanta)","(ሎሚ)");p("የተከለከሉ ድግግሞሾች","Blocked repeats","Deebii dhorkaman","Soo noqnoqdyo la mamnuucay","ዝተኸልከሉ ተደጋጋምቲ");p("ለመድገም የተሞከሩ (ዛሬ)","Repeat attempts (today)","Yaalii deebii (har'a)","Isku day soo noqnoqod (maanta)","ንምድጋም ዝተፈተኑ (ሎሚ)");p("ዛሬ ድግግሞሽ አልተሞከረም","No repeat attempts today","Har'a yaaliin deebii hin jiru","Maanta isku day soo noqnoqod ma jirin","ሎሚ ዝተፈተነ ድግግሞሽ የለን");p("ዳታ የለም","No data","Daataan hin jiru","Xog ma jirto","ዳታ የለን");p("ባለፉት ቀናት","Past days","Guyyoota darban","Maalmihii hore","ዝሓለፉ መዓልታት");p("ተማሪ አልተገኘም","Student not found","Barataan hin argamne","Arday lama helin","ተመሃራይ ኣይተረኽበን");p("አዲስ ተማሪ ይመዝግቡ","Register a new student","Barataa haaraa galmeessi","Diiwaangeli arday cusub","ሓዲሽ ተመሃራይ መዝግቡ");p("የተማሪዎች ዝርዝር","Student list","Tarree barattootaa","Liiska ardayda","ዝርዝር ተመሃሮ");p("በስም ወይም በቁጥር ፈልግ","Search by name or ID","Maqaa ykn lakkoofsaan barbaadi","Ku raadi magac ama lambar","ብስም ወይ ብቑጽሪ ድለዩ");p("መታወቂያ ቁጥር","ID number","Lakkoofsa eenyummaa","Lambarka aqoonsiga","ቁጽሪ መንነት");p("ሙሉ ስም","Full name","Maqaa guutuu","Magaca oo dhan","ምሉእ ስም");p("Breakfast","Breakfast","Ciree","Quraac","ቁርሲ");p("Lunch","Lunch","Laaqana","Qado","ምሳሕ");p("Dinner","Dinner","Irbaata","Casho","ድራር");
+p("ካሜራ አልተከፈተም","Camera could not open","Kaameraan hin banamne","Kamaradu ma furmin","ካሜራ ኣይተኸፍተን");p("ፈቃድ ይፍቀዱ ወይም መታወቂያ ቁጥር በእጅ ያስገቡ።","Allow camera access or type the ID number.","Kaameraa head fayyadamuuf hayyami ykn lakkoofsa eenyummaa galchi.","Oggol kamarada ama ku qor lambarka aqoonsiga.","ፍቓድ ሃቡ ወይ ቁጽሪ መንነት ብኢድ ኣእትዉ።");
+p("📸 በፎቶ ስካን","📸 Scan by photo","📸 Suuraan iskaan godhi","📸 Ku sakaan sawir","📸 ብፎቶ ስካን");p("QR አልተነበበም","QR not read","QR hin dubbifamne","QR lama akhriyin","QR ኣይተነበበን");p("ፎቶውን ቀርበው እና ግልጽ ያንሱ። ወይም መታወቂያ ቁጥር ይጻፉ።","Take a closer, clearer photo, or type the ID number.","Suuraa dhiyoo fi calaqqisaa kaasi, ykn lakkoofsa eenyummaa galchi.","Qaad sawir dhow oo cad, ama ku qor lambarka aqoonsiga.","ቀረባ ዝተጋሕደ ፎቶ ኣልዕሉ። ወይ ቁጽሪ መንነት ጸሓፉ።");
+const PK=Object.keys(P).sort((a,b)=>b.length-a.length);
+function trTxt(s){if(LANG==="am")return s;const i=LI[LANG]-1,k=s.trim();if(W[k])return s.replace(k,W[k][i]);const o=[];let j=0;while(j<s.length){let h=null;for(const x of PK)if(s.startsWith(x,j)){h=x;break}if(h){o.push(P[h][i]);j+=h.length}else{o.push(s[j]);j++}}return o.join("")}
+function applyLang(){const wk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),ns=[];while(wk.nextNode())ns.push(wk.currentNode);ns.forEach(n=>{const pn=n.parentNode&&n.parentNode.nodeName;if(pn==="SCRIPT"||pn==="STYLE"||pn==="OPTION")return;if(n._o===undefined||n.nodeValue!==n._t)n._o=n.nodeValue;const t=trTxt(n._o);n._t=t;if(n.nodeValue!==t)n.nodeValue=t});document.querySelectorAll("[placeholder],[aria-label]").forEach(e=>{if(e.id==="lang")return;["placeholder","aria-label"].forEach(a=>{if(!e.hasAttribute(a))return;const v=e.getAttribute(a);if(e["_o"+a]===undefined||v!==e["_t"+a])e["_o"+a]=v;const t=trTxt(e["_o"+a]);e["_t"+a]=t;e.setAttribute(a,t)})});document.documentElement.lang=LANG}
+const obs=new MutationObserver(()=>{obs.disconnect();applyLang();obs.observe(document.body,{childList:true,subtree:true,characterData:true})});
+$("lang").value=LANG;
+$("lang").onchange=()=>{LANG=$("lang").value;try{localStorage.setItem("cafeL",LANG)}catch(e){}obs.disconnect();applyLang();obs.observe(document.body,{childList:true,subtree:true,characterData:true})};
+$("clock").setAttribute("aria-live","off");
+$("phq").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const im=new Image();im.onload=()=>{const m=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*m);c.height=Math.round(im.height*m);const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(im.src);const q=typeof jsQR==="function"&&jsQR(x.getImageData(0,0,c.width,c.height).data,c.width,c.height);if(q&&q.data){$("sid").value=q.data;check()}else show("bad","QR አልተነበበም","ፎቶውን ቀርበው እና ግልጽ ያንሱ። ወይም መታወቂያ ቁጥር ይጻፉ።")};im.onerror=()=>URL.revokeObjectURL(im.src);im.src=URL.createObjectURL(f)};
+var AUD={};try{AUD=JSON.parse(localStorage.getItem("cafeA")||"{}")}catch(e){}
+function drawV(){const N={am:"አማርኛ",en:"English"};$("vrec").innerHTML=Object.keys(N).map(l=>'<div class="form" style="margin-bottom:8px"><b style="align-self:center">'+N[l]+'</b>'+["ok","no"].map(k=>'<label class="btn sm" style="text-align:center;cursor:pointer">🎙 '+VT[k][l]+(AUD[l+"_"+k]?" ✓":"")+'<input type="file" accept="audio/*" capture hidden data-v="'+l+"_"+k+'"></label>').join("")+'<button class="btn sm" data-p="'+l+'" type="button">▶</button></div>').join("")}
+$("vrec").addEventListener("change",e=>{const i=e.target,key=i.dataset&&i.dataset.v;if(!key)return;const f=i.files[0];if(!f)return;if(f.size>700000){$("vmsg").textContent="ፋይሉ በጠቃ ትልቁ ነው (ከ 700KB በታች ይሁን)።";return}const fr=new FileReader();fr.onload=()=>{AUD[key]=fr.result;try{localStorage.setItem("cafeA",JSON.stringify(AUD))}catch(x){delete AUD[key];$("vmsg").textContent="ማተባበር ተሰበራል።";return}drawV();$("vmsg").textContent="✓"};fr.readAsDataURL(f)});
+$("vrec").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(!b)return;speak("ok",b.dataset.p);setTimeout(()=>speak("no",b.dataset.p),2200)});
+drawV();
+const scanOn=()=>$("scan").classList.contains("on");
+["pointerdown","keydown"].forEach(ev=>document.addEventListener(ev,()=>{if(scanOn()&&!stream&&!userOff)camOn()},{passive:true}));
+document.addEventListener("visibilitychange",()=>{if(document.hidden)camOff();else if(scanOn()&&!userOff)camOn()});
+try{$("vsel").value=localStorage.getItem("cafeVL")||"en";$("vsel2").value=localStorage.getItem("cafeVL2")||"en"}catch(e){}
+$("vsel").onchange=()=>{try{localStorage.setItem("cafeVL",$("vsel").value)}catch(e){}speak("ok")};
+$("vsel2").onchange=()=>{try{localStorage.setItem("cafeVL2",$("vsel2").value)}catch(e){}speak("no")};
+const LOGO="data:image/svg+xml;utf8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="20" fill="#1f7a4d"/><circle cx="50" cy="50" r="40" fill="#fff"/><text x="50" y="49" font-family="Arial,sans-serif" font-weight="800" font-size="25" text-anchor="middle" fill="#1f7a4d">DBU</text><text x="50" y="72" font-family="Arial,sans-serif" font-weight="800" font-size="20" text-anchor="middle" fill="#c9971c">MMC</text></svg>');
+const setLogo=()=>{let s=LOGO;try{s=localStorage.getItem("cafeLogo")||LOGO}catch(e){}$("logo").src=s};setLogo();
+$("lgf").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const im=new Image();im.onload=()=>{const c=document.createElement("canvas"),m=Math.min(160/im.width,160/im.height,1);c.width=Math.round(im.width*m);c.height=Math.round(im.height*m);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(im.src);try{localStorage.setItem("cafeLogo",c.toDataURL("image/png"))}catch(x){}setLogo()};im.src=URL.createObjectURL(f)};
+$("lgr").onclick=()=>{try{localStorage.removeItem("cafeLogo")}catch(e){}setLogo()};
+const vInfo=()=>{try{const vs=speechSynthesis.getVoices(),am=vs.some(x=>x.lang.toLowerCase().startsWith("am")),en=vs.some(x=>x.lang.toLowerCase().startsWith("en"));$("vinfo").textContent="የዘመናዊ ድምጽ በዚህ ስልኩ፡ English "+(en?"✓":"✗")+" · አማርኛ "+(am?"✓":"✗ (ቅዳ ያስፈልጋል)")}catch(e){}};
+vInfo();try{const ov=speechSynthesis.onvoiceschanged;speechSynthesis.onvoiceschanged=()=>{speechSynthesis.getVoices();vInfo()}}catch(e){}
+
+const netB=()=>{const el=$("net");el.textContent=(navigator.onLine?"":"\ud83d\udcf4 Offline \u00b7 ")+(window._swReady?"\u2713 Offline ready":"");el.style.color=navigator.onLine?"var(--ok)":"var(--bad)"};
+addEventListener("online",netB);addEventListener("offline",netB);
+try{if("serviceWorker" in navigator&&navigator.serviceWorker.ready)navigator.serviceWorker.ready.then(()=>{window._swReady=1;netB()})}catch(e){}
+netB();
+
+$("sid").addEventListener("input",()=>{$("echo").textContent=$("sid").value});
+$("sid").addEventListener("focus",()=>setTimeout(()=>{try{$("sid").scrollIntoView({block:"center"})}catch(e){}},300));
+
+$("result").insertAdjacentHTML("afterend",'<button class="btn" id="stopsir" type="button" hidden style="margin-top:10px;width:100%;background:var(--bad)">\ud83d\udd07 STOP \u00b7 \u12a0\u1241\u121d</button>');
+$("stopsir").onclick=stopSiren;$("result").addEventListener("click",stopSiren);
+
+const vb=$("vbtn");try{if(localStorage.getItem("cafeV")==="0")vb.textContent="🔇"}catch(e){}
+vb.onclick=()=>{let off=false;try{off=localStorage.getItem("cafeV")==="0";localStorage.setItem("cafeV",off?"1":"0")}catch(e){}vb.textContent=off?"🔊":"🔇";if(off)speak("ok")};
+drawM();
+render();
+applyLang();obs.observe(document.body,{childList:true,subtree:true,characterData:true});
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+</script>
+</body>
+</html>
